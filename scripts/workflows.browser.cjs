@@ -61,6 +61,46 @@ async function flows(context, { width, height, language, label }) {
     await fill('gregorianDate', '2019-04-30'); assert.match(await read('eraResultMain'), /平成31|Heisei 31/);
     await fill('gregorianDate', '2019-05-01'); assert.match(await read('eraResultMain'), /令和元|Reiwa 1/);
 
+    // Tue Jan 12 minus two business days crosses a manually entered Monday
+    // closure and the weekend. Saturday is also typed twice, but appears once.
+    const businessDate = (expectedJa, expectedEn) => language === 'ja' ? expectedJa : expectedEn;
+    const businessCopy = loc('[data-copy-target="businessResultCopy"]');
+    const skips = loc('#businessSkipped > li');
+    await fill('businessDue', '2027-01-12'); await fill('businessDays', '2');
+    await fill('businessHolidays', '2027-01-11\n\n2027-01-09\n2027-01-09');
+    assert.match(await read('businessResultMain'), businessDate(/2027年1月7日/, /January 7, 2027/));
+    const skippedDetails = loc('#businessSkippedDetails');
+    if (await skippedDetails.getAttribute('open') === null) await skippedDetails.locator('summary').click();
+    assert.equal(await skips.count(), 3, 'one row per skipped calendar date');
+    const skippedDates = await skips.allTextContents();
+    for (const [day, entry] of [[11, skippedDates[0]], [10, skippedDates[1]], [9, skippedDates[2]]])
+      assert.match(entry, new RegExp('2027-01-0?' + day + '|1月' + day + '日|January ' + day + ', 2027'));
+    assert.match(skippedDates[0], businessDate(/休業/, /closure|closed/i));
+    assert.match(skippedDates[1], businessDate(/週末|土日/, /weekend/i));
+    await copy('businessResultCopy', (await read('businessResultMain')).trim());
+
+    // Invalid input must never leave copy or skipped dates from an earlier result.
+    await fill('businessHolidays', '2027-01-11\n2027-02-29');
+    assert.ok(await loc('#businessError').isVisible(), 'non-leap custom date');
+    assert.ok(await businessCopy.isDisabled(), 'no stale deadline copy on invalid date');
+    assert.equal(await skips.count(), 0, 'stale skips have been removed');
+    await fill('businessHolidays', '');
+    assert.match(await read('businessResultMain'), businessDate(/2027年1月8日/, /January 8, 2027/));
+    for (const n of ['0', '-1', '1.5', '367', '']) {
+      await fill('businessDays', n);
+      assert.ok(await loc('#businessError').isVisible(), 'invalid business days: ' + n);
+      assert.ok(await businessCopy.isDisabled());
+    }
+    await fill('businessDays', '1');
+    await fill('businessDue', '0001-01-01');
+    assert.ok(await loc('#businessError').isVisible(), 'cannot underflow start of supported calendar');
+    assert.ok(await businessCopy.isDisabled());
+    await fill('businessDue', '2024-03-01');
+    assert.match(await read('businessResultMain'), businessDate(/2024年2月29日/, /February 29, 2024/));
+    await fill('businessHolidays', '2024-02-29');
+    assert.match(await read('businessResultMain'), businessDate(/2024年2月28日/, /February 28, 2024/));
+    assert.ok(await checkWidth(), label + ' business-deadline layout overflow');
+
     await category('time');
     await pick('timezoneSource', 'new-york'); await pick('timezoneTarget', 'tokyo');
     await fill('timezoneDate', '2026-03-08'); await fill('timezoneTime', '02:30');
@@ -108,6 +148,27 @@ async function flows(context, { width, height, language, label }) {
     await click('#clearTextButton'); assert.equal(await loc('#textInput').inputValue(), '');
     assert.ok(await loc('[data-copy-target="halfwidthResult"]').isDisabled());
     await click('#appToastAction'); assert.equal(await loc('#textInput').inputValue(), original);
+    // The digit-only preset must leave kana width, Japanese punctuation,
+    // dash styles, spaces, a combining mark, emoji, tabs and line breaks alone.
+    const address = '　ＡB－-、｡。「」ガﾊﾟが e\u0301🦊\t１２3\n';
+    const halfDigits = address.replace('１２3', '123'), fullDigits = address.replace('１２3', '１２３');
+    await fill('textInput', address);
+    await click('#digitsOnlyButton');
+    assert.equal(await read('halfwidthResult'), halfDigits);
+    assert.equal(await read('fullwidthResult'), fullDigits);
+    assert.equal(await read('halfwidthKanaResult'), '　ＡB－-､｡｡｢｣ｶﾞﾊﾟｶﾞ e\u0301🦊\t１２3\n', 'explicit kana tool remains independent');
+    assert.ok(await loc('#widthDigits').isChecked());
+    assert.ok(await loc('#keepKanaWidth').isChecked());
+    for (const id of ['widthLetters', 'widthSymbols', 'widthSpaces']) assert.ok(!(await loc('#' + id).isChecked()));
+    await copy('halfwidthResult', halfDigits);
+    await copy('fullwidthResult', fullDigits);
+    await loc('#widthDigits').uncheck();
+    assert.equal(await read('halfwidthResult'), address, 'deselecting digits makes preset an identity transform');
+    await loc('#widthDigits').check();
+    await loc('#keepKanaWidth').uncheck();
+    assert.notEqual(await read('halfwidthResult'), halfDigits, 'legacy kana width converts again');
+    await click('#digitsOnlyButton');
+    assert.equal(await read('halfwidthResult'), halfDigits);
     await fill('textInput', '🦊'.repeat(6000)); assert.equal(await read('hiraganaResult'), '🦊'.repeat(6000));
     assert.ok(await checkWidth(), label + ' long text layout overflow');
 
@@ -118,13 +179,17 @@ async function flows(context, { width, height, language, label }) {
     await category('time'); await category('text');
     await page.reload(); await loc('#textInput').waitFor();
     assert.equal(await loc('#textInput').inputValue(), '', 'user text is not persisted');
+    assert.equal(await loc('#keepKanaWidth').isChecked(), false, 'conversion targets are not persisted');
+    await category('date');
+    assert.equal(await loc('#businessHolidays').inputValue(), '', 'manual holiday dates are not persisted');
+    assert.equal(await loc('#businessDue').inputValue(), '', 'deadline is not persisted');
     await expectSaved(['london', 'paris']);
     await page.evaluate(k => localStorage.setItem(k, '{invalid'), key('world-clock-cities'));
     await page.reload(); await category('time');
     assert.ok(await loc('#worldClockList [data-remove-city]').count() > 0, 'corrupt optional city storage falls back');
     assert.deepEqual(errors, [], label + ' console');
     assert.deepEqual(network, [], label + ' unexpected requests');
-    console.log('PASS ' + label + ' — dates, invalid input, era, DST copy, city cancel/Undo, legacy storage, text reuse/copy/Undo, rotation, reload.');
+    console.log('PASS ' + label + ' — dates, calculated deadline + custom closures, DST copy, city cancel/Undo, digit-only copy, legacy storage, rotation, reload.');
   } finally { await page.close(); }
 }
 

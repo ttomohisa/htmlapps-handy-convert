@@ -189,12 +189,22 @@
     .inline-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .checkbox-row { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 7px; padding: 3px 0; color: var(--muted); font-size: 12px; cursor: pointer; }
     .checkbox-row input { width: 17px; height: 17px; accent-color: var(--accent); }
-    .result-box { margin-top: 14px; padding: 14px 15px; border-left: 3px solid #8fb9a9; background: #f0f6f3; }
+    .result-box { margin-top: 14px; padding: 14px 15px; background: #f0f6f3; }
     .result-main { color: var(--accent); font-size: 23px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
     .result-list { display: grid; gap: 7px; margin-top: 10px; }
     .result-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12px; }
     .result-row span:first-child { color: var(--muted); }
     .result-row strong { text-align: right; overflow-wrap: anywhere; }
+    .business-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(14px, 2.5vw, 30px); align-items: start; }
+    .business-holidays { margin-top: 12px; }
+    #businessHolidays { resize: vertical; min-height: 74px; }
+    .business-hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .business-layout .result-box { margin-top: 0; }
+    .business-skipped { margin-top: 12px; }
+    .business-skipped summary { min-height: 40px; padding: 10px 0; color: var(--text); cursor: pointer; font-size: 13px; }
+    .business-skipped ul { margin: 0; padding: 0 2px; list-style: none; max-height: 230px; overflow: auto; }
+    .business-skipped li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; border-top: 1px solid var(--line); padding: 6px 2px; font-size: 12px; }
+    .business-skipped li span { color: var(--muted); }
     .result-action-row { display: flex; justify-content: flex-end; margin-top: 10px; }
     .timezone-result .result-action-row { gap: 8px; flex-wrap: wrap; }
     .error-box {
@@ -254,7 +264,7 @@
     .world-clock-note { color: var(--muted); font-size: 11px; align-self: center; white-space: nowrap; }
     .clock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(184px, 100%), 1fr)); gap: 12px; }
     .clock-card { min-width: 0; padding: 13px; border-top: 1px solid var(--line); }
-    .clock-card.is-local { border-top-color: var(--accent); background: #f0f6f3; }
+    .clock-card.is-local { background: #f0f6f3; }
     .clock-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; min-width: 0; }
     .clock-place { min-width: 0; }
     .clock-place-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
@@ -332,20 +342,32 @@
     .text-result-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .text-result-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .text-result-head h3 { margin: 0; font-size: 13px; }
-    .text-output { min-height: 64px; margin-top: 6px; padding: 10px 12px; border-left: 2px solid #8fb9a9; background: #f0f6f3; font-size: 15px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+    .text-output { min-height: 64px; margin-top: 6px; padding: 10px 12px; background: #f0f6f3; font-size: 15px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
     .text-output.is-empty { color: var(--muted); }
     .text-settings { margin-bottom: 14px; background: #f5f5f2; border-radius: 6px; }
     .text-settings summary { cursor: pointer; padding: 12px; font-size: 13px; font-weight: 650; }
+    .width-quick-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .text-setting-options { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0 12px 9px; }
     .text-setting-options label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 2px 0; color: var(--muted); font-size: 12px; cursor: pointer; }
     .text-setting-options input { width: 16px; height: 16px; accent-color: var(--accent); }
     .text-settings-note { margin: 0; padding: 0 12px 11px; color: var(--muted); font-size: 10px; line-height: 1.55; }
-    .app-info { margin-top: 22px; border-top: 1px solid var(--line); }
-    .app-info summary { padding: 14px 0; color: var(--accent); font-weight: 700; cursor: pointer; }
-    .about-list { margin: 0; font-size: 13px; }
-    .about-list > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 15px; padding: 5px 0; }
-    .about-list dt { color: var(--muted); }
-    .about-list dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .build-details { margin-top: 22px; border-block: 1px solid var(--line); }
+    .build-details > summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 2px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 650; color: var(--text); }
+    .build-details > summary::-webkit-details-marker { display: none; }
+    .build-details > summary:hover { color: var(--accent); }
+    .about-icon { width: 19px; height: 19px; flex: 0 0 auto; color: var(--accent); }
+    .about-chevron { width: 16px; height: 16px; flex: 0 0 auto; margin-left: auto; color: var(--muted); }
+    .build-details[open] .about-chevron { transform: rotate(180deg); }
+    .about-list { margin: 0; padding: 0 2px 10px; }
+    .about-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: baseline; gap: 8px 14px; padding: 11px 0; }
+    .about-row + .about-row { border-top: 1px solid var(--line); }
+    .about-row dt { color: var(--muted); font-size: 12px; }
+    .about-row dd { min-width: 0; margin: 0; overflow-wrap: anywhere; text-align: right; font-size: 13px; font-weight: 550; }
+    .about-row #buildVersion { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .about-row #builtAt { font-size: 12px; font-variant-numeric: tabular-nums; }
+    .license-details { border-top: 1px solid var(--line); }
+    .license-details > summary { min-height: 44px; padding: 12px 2px; color: var(--accent); cursor: pointer; font-size: 12px; font-weight: 600; }
+    .license-text { margin: 0 0 14px; padding: 0 2px; color: var(--muted); font: inherit; font-size: 12px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
     footer { width: min(1180px, 100%); margin: 0 auto; padding: 0 clamp(14px, 2.8vw, 30px) 24px; font-size: 12px; color: var(--muted); }
     .footer-inner, .footer-meta, .footer-link { display: flex; align-items: center; gap: 7px; }
     .footer-inner { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 10px; }
@@ -393,7 +415,6 @@
     .dialog-body p { margin: 8px 0 0; }
     .dialog-body ul, .dialog-body ol { margin: 8px 0 0; padding-left: 22px; }
     .dialog-body li + li { margin-top: 7px; }
-    .dialog-note { margin-top: 12px; padding: 11px 12px; border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); border-radius: 10px; background: var(--accent-soft); color: var(--text) !important; }
 
     /* Reusable mobile page tabs. Canonical source: components/mobile-bottom-bar.html */
     .app-mobile-bottom-bar { display: none; }
@@ -434,12 +455,13 @@
       .clock-grid { grid-template-columns: repeat(auto-fit, minmax(min(156px, 100%), 1fr)); }
       .era-direction { grid-template-columns: 1fr; gap: 20px; }
       .control { font-size: 16px; }
-      .field-grid, .field-grid.three { grid-template-columns: 1fr; }
+      .field-grid, .field-grid.three, .business-layout { grid-template-columns: 1fr; }
       .world-clock-toolbar { grid-template-columns: 1fr; }
       .world-clock-note { white-space: normal; }
       .timezone-layout { grid-template-columns: minmax(0, 1fr) auto; }
       .timezone-layout > label { grid-column: 1; }
       .text-result-grid.three, .text-result-grid.two { grid-template-columns: 1fr; }
+      .width-quick-actions .small-button, .business-skipped summary { min-height: 44px; }
       .timezone-swap { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
       .converted-city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .era-fields { grid-template-columns: minmax(0, 1.4fr) minmax(64px, .75fr); }
@@ -623,6 +645,36 @@
           </div>
           <p class="tool-description" style="margin-top:10px" data-i18n="eraRangeNote">1873年1月1日以降を対象にします。</p>
         </article>
+
+        <article class="tool-card wide" aria-labelledby="businessTitle">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4m8-4v4m0 7h-8m0 0 2.5-2.5M8 15l2.5 2.5"/></svg></div>
+            <h2 class="tool-title" id="businessTitle" data-i18n="businessTitle">締切を営業日で逆算</h2>
+          </div>
+          <div class="business-layout">
+            <div>
+              <div class="field-grid">
+                <label class="field"><span class="field-label" data-i18n="businessDue">提出日・基準日</span><input class="control" id="businessDue" type="date" min="0001-01-01" max="9999-12-31" autocomplete="off" aria-describedby="businessRule"></label>
+                <label class="field"><span class="field-label" data-i18n="businessDays">何営業日前</span><input class="control" id="businessDays" type="number" min="1" max="366" step="1" value="3" inputmode="numeric" autocomplete="off"></label>
+              </div>
+              <label class="field business-holidays"><span class="field-label" data-i18n="businessHolidays">祝日・休業日（任意）</span><textarea class="control" id="businessHolidays" rows="2" maxlength="16001" autocomplete="off" placeholder="2027-01-11" aria-describedby="businessRule businessHolidayFormat"></textarea></label>
+              <p class="business-hint" id="businessHolidayFormat" data-i18n="businessHolidayFormat">除外する日付を1行に1つ、YYYY-MM-DD形式で入力します。</p>
+            </div>
+            <div>
+              <p class="business-hint" id="businessRule" data-i18n="businessRule">基準日は数えず、土日と入力した日を飛ばします。</p>
+              <div class="error-box" id="businessError" role="status" hidden></div>
+              <div class="result-box">
+                <div class="result-row"><span data-i18n="businessResult">逆算した締切</span></div>
+                <div class="result-main" id="businessResultMain" aria-live="polite">—</div>
+                <div class="result-action-row"><button class="small-button" type="button" data-copy-target="businessResultCopy" data-i18n="copy" disabled>コピー</button></div><span class="sr-only" id="businessResultCopy"></span>
+              </div>
+              <details class="business-skipped" id="businessSkippedDetails" hidden>
+                <summary id="businessSkippedSummary"></summary>
+                <ul id="businessSkipped"></ul>
+              </details>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -720,15 +772,17 @@
             <div class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M7 4v6M17 4v6M5 17h14M9 14v6M15 14v6"/></svg></div>
             <div><h2 class="tool-title" data-i18n="widthConvert">全角・半角</h2></div>
           </div>
+          <div class="width-quick-actions"><button class="small-button" id="digitsOnlyButton" type="button" data-i18n="digitsOnly" aria-controls="halfwidthResult">数字だけ半角</button></div>
           <details class="text-settings">
             <summary data-i18n="conversionTargets">変換対象</summary>
             <div class="text-setting-options">
-              <label><input id="widthLetters" type="checkbox" checked><span data-i18n="letters">英字</span></label>
-              <label><input id="widthDigits" type="checkbox" checked><span data-i18n="digits">数字</span></label>
-              <label><input id="widthSymbols" type="checkbox" checked><span data-i18n="symbols">記号</span></label>
-              <label><input id="widthSpaces" type="checkbox" checked><span data-i18n="spaces">スペース</span></label>
+              <label><input id="widthLetters" type="checkbox" checked autocomplete="off"><span data-i18n="letters">英字</span></label>
+              <label><input id="widthDigits" type="checkbox" checked autocomplete="off"><span data-i18n="digits">数字</span></label>
+              <label><input id="widthSymbols" type="checkbox" checked autocomplete="off"><span data-i18n="symbols">記号</span></label>
+              <label><input id="widthSpaces" type="checkbox" checked autocomplete="off"><span data-i18n="spaces">スペース</span></label>
+              <label><input id="keepKanaWidth" type="checkbox" autocomplete="off"><span data-i18n="keepKanaWidth">カナ・日本語の句読点はそのまま</span></label>
             </div>
-            <p class="text-settings-note" data-i18n="kanaWidthNote">カナと日本語の句読点は、全角・半角の結果に合わせて変換します。</p>
+            <p class="text-settings-note" data-i18n="kanaWidthNote">初期設定では、カナと日本語の句読点も全角・半角に変換します。</p>
           </details>
           <div class="text-result-grid two">
             <section class="text-result-card">
@@ -772,26 +826,55 @@
       <!-- APP:HELP:BEGIN -->
       <h3 data-i18n="helpBasicsTitle">基本操作</h3>
       <ol><li data-i18n="helpStep1">日付・時刻・文字から使いたいカテゴリを選びます。</li><li data-i18n="helpStep2">入力を変更すると、表示中の変換結果が自動で更新されます。</li><li data-i18n="helpStep3">結果にコピーがある場合は、その文字列だけをクリップボードへコピーできます。</li></ol>
-      <p data-i18n="helpDialogScroll">閉じるボタン・Escapeキー・背景のクリックで閉じられます。</p>
       <h3 data-i18n="helpDateTitle">日付計算について</h3>
       <ul><li data-i18n="helpDateWeekdays">平日は土曜日と日曜日だけを除き、祝日は考慮しません。</li><li data-i18n="helpDateMonthEnd">月・年の加減算で同じ日が存在しない場合は、その月の最終日に合わせます。</li><li data-i18n="helpDateEra">和暦は明治・大正・昭和・平成・令和に対応し、1873年1月1日以降を対象にします。</li></ul>
+      <p data-i18n="helpBusinessDays">営業日の逆算は提出日・基準日を含みません。土日と手入力の休業日を飛ばし、除外した日付を結果から確認できます。祝日は自動で反映されません。</p>
       <h3 data-i18n="helpTimeTitle">世界時計について</h3>
       <ul><li data-i18n="helpTimeDevice">世界時計とタイムゾーン変換は、端末の時計とブラウザーのタイムゾーン情報を使用します。</li><li data-i18n="helpTimeCities">追加した都市だけを端末内に保存します。タイムゾーン変換へ入力した日時は保存しません。</li><li data-i18n="helpTimeDst">夏時間の切り替えで存在しない現地時刻はエラーとして表示し、同じ現地時刻が2回存在する場合は1回目・2回目を選べます。現在時刻と起動時は、実際の現在時刻に合う方を選びます。</li><li data-i18n="helpTimeCopyIso">ISO形式でコピーすると、変換先の日時をYYYY-MM-DDTHH:mm±HH:mm形式でコピーします。分単位の日時とUTCオフセットを含むため、同じ現地時刻が2回ある場合も区別できます。</li><li data-i18n="helpTimePrecision">時刻入力は分単位です。秒を含む歴史的な時差や、変換先が0001〜9999年の範囲外の場合は、制限を表示します。</li></ul>
       <h3 data-i18n="helpTextTitle">文字変換について</h3>
       <ul><li data-i18n="helpTextKana">かな変換では、ひらがな・カタカナ・半角カナを同じ入力から表示します。</li><li data-i18n="helpTextWidth">全角・半角では英字・数字・記号・スペースの対象を個別に選べます。漢字や絵文字など、対象外の文字はそのまま残します。</li><li data-i18n="helpTextReuse">「入力に使う」で結果を入力欄へ戻し、変換を続けられます。コピーは前後の空白や改行も残します。</li><li data-i18n="helpTextUndo">「入力に使う」とクリアは、表示中の「元に戻す」で取り消せます。編集や次の置き換えを行うと、前の取り消しは使えなくなります。</li><li data-i18n="helpTextNoHistory">入力した文字列や変換履歴は保存しません。</li></ul>
+      <p data-i18n="helpDigitsOnly">「数字だけ半角」は0〜9の全角数字だけを半角にし、カナや句読点などは変えません。「変換対象」では幅の変換を個別に選べます。</p>
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
       <p data-i18n="helpPrivacyBody">このアプリは入力した日付や文字を送信・保存しません。再読み込みや「戻る」で、ブラウザーが入力欄を復元することはあります。</p>
-      <p class="dialog-note" data-i18n="helpOffline">必要なコードは配布用HTMLに内包され、実行時の外部通信は行いません。</p>
+      <p data-i18n="helpOffline">保存したHTMLはオフラインで使えます。</p>
       <h3 data-i18n="helpNotesTitle">注意事項</h3>
       <ul><li data-i18n="helpNoteClock">世界時計は端末の時計を基準にするため、端末時刻がずれている場合は表示もずれます。</li></ul>
       <!-- APP:HELP:END -->
-      <details class="app-info">
-        <summary data-i18n="buildInfo">アプリ情報</summary>
+      <details class="build-details">
+        <summary>
+          <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="buildInfo">アプリ情報</span>
+          <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
         <dl class="about-list">
-          <div><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">1.1.0</dd></div>
-          <div><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
-          <div><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+          <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">1.1.0</dd></div>
+          <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+          <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
         </dl>
+        <details class="license-details">
+          <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+          <pre class="license-text">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+        </details>
       </details>
     </div>
   </dialog>
@@ -906,6 +989,7 @@
           helpTitle: '使い方と注意事項', close: '閉じる',
           localBadge: '完全ローカル処理', categoriesLabel: 'カテゴリ',
           categoryDate: '日付', categoryTime: '時刻', categoryText: '文字',
+          businessTitle: '締切を営業日で逆算', businessDue: '提出日・基準日', businessDays: '何営業日前', businessHolidays: '祝日・休業日（任意）', businessRule: '基準日は数えず、土日と入力した日を飛ばします。', businessHolidayFormat: '除外する日付を1行に1つ、YYYY-MM-DD形式で入力します。', businessResult: '逆算した締切', businessSkipped: '除外した日付（{n}日）', businessWeekend: '土日', businessHoliday: '祝日・休業日', businessDaysError: '1〜366の整数を入力してください。', invalidHolidayDate: '休業日の{line}行目に有効な日付を入力してください（YYYY-MM-DD）。', holidayInputTooLarge: '休業日の入力は16,000文字までです。', tooManyHolidays: '休業日は366日まで指定できます。',
           betweenTitle: '日付の差', startDate: '開始日', endDate: '終了日', today: '今日', startToday: '開始日を今日にする', endToday: '終了日を今日にする', baseToday: '計算の基準日を今日にする', refToday: '年齢・経過期間の基準日を今日にする', swap: '入れ替える', countBoth: '開始日と終了日を両方数える', weeksAndDays: '週と日', calendarPeriod: '暦の期間', weekdays: '平日（土日を除く）',
           addTitle: '日付の足し引き', baseDate: '基準日', quantity: '数', unit: '単位', unitDay: '日', unitWeek: '週', unitMonth: '月', unitYear: '年', direction: '方向', after: '後', before: '前',
           elapsedTitle: '年齢・経過期間', startOrBirth: '開始日・生年月日', referenceDate: '基準日', detailedPeriod: '詳しい期間', totalDays: '合計日数',
@@ -913,13 +997,13 @@
           copy: 'コピー', copied: 'コピーしました', copyFailed: 'コピーできませんでした',
           worldClock: '世界時計', addCity: '都市を追加', citySearchPlaceholder: '都市名を検索', deviceClockNote: '端末の時計を使用します', currentLocation: '現在地', previousDay: '前日', nextDay: '翌日', daysEarlier: '{n}日前', daysLater: '{n}日後', removeCity: '{city}を削除', cityRemoved: '{city}を削除しました', undo: '元に戻す', cityRestored: '{city}を戻しました', cityAlreadyAdded: 'この都市はすでに表示されています', cityLimitReached: '追加できる都市は12件までです', noCitiesFound: '一致する都市がありません', localZoneFallback: '端末のタイムゾーン',
           timezoneTitle: 'タイムゾーン変換', fromCity: '変換元', toCity: '変換先', localDate: '現地の日付', localTime: '現地の時刻', currentTime: '現在時刻', copyIso: 'ISO形式でコピー', swapTimezones: '変換元と変換先を入れ替える', ambiguousTimeTitle: 'この時刻は2通りあります', firstOccurrence: '1回目', secondOccurrence: '2回目', nonexistentLocalTime: 'この時刻は、夏時間などの時刻切り替えにより現地には存在しません。', invalidLocalDateTime: '有効な日付と時刻を入力してください。', unsupportedTimezonePrecision: 'この日時は、UTCオフセットに秒が含まれるか、年が0001〜9999の範囲外になるため変換できません。分単位のオフセットで、この年の範囲に収まる日時を選んでください。', otherCitiesNote: '世界時計に追加した都市も同じ日時で表示します。',
-          textInputTitle: '文字を入力', inputText: '入力', textInputPlaceholder: '文字を入力または貼り付けてください', textNotSaved: '入力内容は保存しません。', characterCount: '{n}文字', textEmptyResult: '入力するとここに表示します', clear: 'クリア', textCleared: '入力をクリアしました', useAsInput: '入力に使う', textReused: '変換結果を入力に使いました', kanaConvert: 'かな変換', hiragana: 'ひらがな', katakana: 'カタカナ', halfwidthKana: '半角カナ', widthConvert: '全角・半角', conversionTargets: '変換対象', letters: '英字', digits: '数字', symbols: '記号', spaces: 'スペース', kanaWidthNote: 'カナと日本語の句読点は、全角・半角の結果に合わせて変換します。', fullwidth: '全角', halfwidth: '半角',
-          buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時',
-          helpDialogScroll: '閉じるボタン・Escapeキー・背景のクリックで閉じられます。',
+          textInputTitle: '文字を入力', inputText: '入力', textInputPlaceholder: '文字を入力または貼り付けてください', textNotSaved: '入力内容は保存しません。', characterCount: '{n}文字', textEmptyResult: '入力するとここに表示します', clear: 'クリア', textCleared: '入力をクリアしました', useAsInput: '入力に使う', textReused: '変換結果を入力に使いました', kanaConvert: 'かな変換', hiragana: 'ひらがな', katakana: 'カタカナ', halfwidthKana: '半角カナ', widthConvert: '全角・半角', digitsOnly: '数字だけ半角', keepKanaWidth: 'カナ・日本語の句読点はそのまま', conversionTargets: '変換対象', letters: '英字', digits: '数字', symbols: '記号', spaces: 'スペース', kanaWidthNote: '初期設定では、カナと日本語の句読点も全角・半角に変換します。', fullwidth: '全角', halfwidth: '半角',
+          buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文',
           helpBasicsTitle: '基本操作', helpStep1: '日付・時刻・文字から使いたいカテゴリを選びます。', helpStep2: '入力を変更すると、表示中の変換結果が自動で更新されます。', helpStep3: '結果にコピーがある場合は、その文字列だけをクリップボードへコピーできます。',
           helpDateTitle: '日付計算について', helpDateWeekdays: '平日は土曜日と日曜日だけを除き、祝日は考慮しません。', helpDateMonthEnd: '月・年の加減算で同じ日が存在しない場合は、その月の最終日に合わせます。', helpDateEra: '和暦は明治・大正・昭和・平成・令和に対応し、1873年1月1日以降を対象にします。',
           helpTimeTitle: '世界時計・タイムゾーン変換について', helpTimeDevice: '世界時計とタイムゾーン変換は、端末の時計とブラウザーのタイムゾーン情報を使用します。', helpTimeCities: '追加した都市だけを端末内に保存します。タイムゾーン変換へ入力した日時は保存しません。', helpTimeDst: '夏時間の切り替えで存在しない現地時刻はエラーとして表示し、同じ現地時刻が2回存在する場合は1回目・2回目を選べます。現在時刻と起動時は、実際の現在時刻に合う方を選びます。', helpTimeCopyIso: 'ISO形式でコピーすると、変換先の日時をYYYY-MM-DDTHH:mm±HH:mm形式でコピーします。分単位の日時とUTCオフセットを含むため、同じ現地時刻が2回ある場合も区別できます。', helpTimePrecision: '時刻入力は分単位です。秒を含む歴史的な時差や、変換先が0001〜9999年の範囲外の場合は、制限を表示します。', helpTextTitle: '文字変換について', helpTextKana: 'かな変換では、ひらがな・カタカナ・半角カナを同じ入力から表示します。', helpTextWidth: '全角・半角では英字・数字・記号・スペースの対象を個別に選べます。漢字や絵文字など、対象外の文字はそのまま残します。', helpTextReuse: '「入力に使う」で結果を入力欄へ戻し、変換を続けられます。コピーは前後の空白や改行も残します。', helpTextUndo: '「入力に使う」とクリアは、表示中の「元に戻す」で取り消せます。編集や次の置き換えを行うと、前の取り消しは使えなくなります。', helpTextNoHistory: '入力した文字列や変換履歴は保存しません。',
-          helpPrivacyTitle: 'プライバシー', helpPrivacyBody: 'このアプリは入力した日付や文字を送信・保存しません。再読み込みや「戻る」で、ブラウザーが入力欄を復元することはあります。', helpOffline: '必要なコードは配布用HTMLに内包され、実行時の外部通信は行いません。',
+          helpBusinessDays: '営業日の逆算は提出日・基準日を含みません。土日と手入力の休業日を飛ばし、除外した日付を結果から確認できます。祝日は自動で反映されません。', helpDigitsOnly: '「数字だけ半角」は0〜9の全角数字だけを半角にし、カナや句読点などは変えません。「変換対象」では幅の変換を個別に選べます。',
+          helpPrivacyTitle: 'プライバシー', helpPrivacyBody: 'このアプリは入力した日付や文字を送信・保存しません。再読み込みや「戻る」で、ブラウザーが入力欄を復元することはあります。', helpOffline: '保存したHTMLはオフラインで使えます。',
           helpNotesTitle: '注意事項', helpNoteClock: '世界時計は端末の時計を基準にするため、端末時刻がずれている場合は表示もずれます。',
           invalidDate: '有効な日付を入力してください。', invalidQuantity: '0以上の整数を入力してください。', resultOutOfRange: '計算結果がブラウザーで扱える日付範囲を超えています。', referenceBeforeStart: '基準日は開始日以降の日付にしてください。', unsupportedEraDate: '1873年1月1日より前の日付は対象外です。', invalidEraDate: 'その元号には存在しない日付です。', invalidEraInput: '元号・年・月・日を正しく入力してください。',
           dayUnit: '日', daysUnit: '日', weekUnit: '週間', monthUnit: 'か月', yearUnit: '年', fullYears: '満{n}年', earlierSuffix: '前', laterSuffix: '後',
@@ -929,6 +1013,7 @@
           helpTitle: 'How to use & notes', close: 'Close',
           localBadge: 'Fully local processing', categoriesLabel: 'Categories',
           categoryDate: 'Date', categoryTime: 'Time', categoryText: 'Text',
+          businessTitle: 'Count back in business days', businessDue: 'Due or reference date', businessDays: 'Business days before', businessHolidays: 'Holidays or days closed (optional)', businessRule: 'Start before the reference date, skipping weekends and the dates you enter.', businessHolidayFormat: 'Enter one date to skip per line in YYYY-MM-DD format.', businessResult: 'Calculated deadline', businessSkipped: 'Skipped dates ({n})', businessWeekend: 'Weekend', businessHoliday: 'Holiday or closure', businessDaysError: 'Enter a whole number from 1 to 366.', invalidHolidayDate: 'Enter a valid date on line {line} of the holiday list (YYYY-MM-DD).', holidayInputTooLarge: 'Keep the holiday list to 16,000 characters or fewer.', tooManyHolidays: 'Enter up to 366 distinct holidays.',
           betweenTitle: 'Between two dates', startDate: 'Start date', endDate: 'End date', today: 'Today', startToday: 'Set start date to today', endToday: 'Set end date to today', baseToday: 'Set base date to today', refToday: 'Set reference date to today', swap: 'Swap', countBoth: 'Count both start and end dates', weeksAndDays: 'Weeks and days', calendarPeriod: 'Calendar period', weekdays: 'Weekdays (Mon–Fri)',
           addTitle: 'Add or subtract a period', baseDate: 'Base date', quantity: 'Amount', unit: 'Unit', unitDay: 'Day', unitWeek: 'Week', unitMonth: 'Month', unitYear: 'Year', direction: 'Direction', after: 'After', before: 'Before',
           elapsedTitle: 'Age / elapsed period', startOrBirth: 'Start / birth date', referenceDate: 'Reference date', detailedPeriod: 'Detailed period', totalDays: 'Total days',
@@ -936,13 +1021,13 @@
           copy: 'Copy', copied: 'Copied', copyFailed: 'Could not copy',
           worldClock: 'World clock', addCity: 'Add city', citySearchPlaceholder: 'Search cities', deviceClockNote: 'Uses your device clock', currentLocation: 'Current', previousDay: 'Previous day', nextDay: 'Next day', daysEarlier: '{n} days earlier', daysLater: '{n} days later', removeCity: 'Remove {city}', cityRemoved: 'Removed {city}', undo: 'Undo', cityRestored: 'Restored {city}', cityAlreadyAdded: 'That city is already shown', cityLimitReached: 'You can show up to 12 cities', noCitiesFound: 'No matching cities', localZoneFallback: 'Device time zone',
           timezoneTitle: 'Time-zone conversion', fromCity: 'From', toCity: 'To', localDate: 'Local date', localTime: 'Local time', currentTime: 'Current time', copyIso: 'Copy ISO', swapTimezones: 'Swap source and destination', ambiguousTimeTitle: 'This local time occurs twice', firstOccurrence: 'First occurrence', secondOccurrence: 'Second occurrence', nonexistentLocalTime: 'This local time does not exist because of a daylight-saving or other clock transition.', invalidLocalDateTime: 'Enter a valid date and time.', unsupportedTimezonePrecision: 'This date/time requires seconds in its UTC offset or falls outside years 0001–9999. Choose a date/time with whole-minute offsets within that range.', otherCitiesNote: 'Cities added to the World clock are also shown for the same instant.',
-          textInputTitle: 'Enter text', inputText: 'Input', textInputPlaceholder: 'Type or paste text', textNotSaved: 'Your text is not saved.', characterCount: 'Characters: {n}', textEmptyResult: 'Results appear here as you type', clear: 'Clear', textCleared: 'Input cleared', useAsInput: 'Use as input', textReused: 'Result used as input', kanaConvert: 'Kana conversion', hiragana: 'Hiragana', katakana: 'Katakana', halfwidthKana: 'Half-width kana', widthConvert: 'Full / half width', conversionTargets: 'Conversion targets', letters: 'Letters', digits: 'Numbers', symbols: 'Symbols', spaces: 'Spaces', kanaWidthNote: 'Kana and Japanese punctuation follow the width of the selected result.', fullwidth: 'Full width', halfwidth: 'Half width',
-          buildInfo: 'App information', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at',
-          helpDialogScroll: 'Use Close, Escape, or click the backdrop to return.',
+          textInputTitle: 'Enter text', inputText: 'Input', textInputPlaceholder: 'Type or paste text', textNotSaved: 'Your text is not saved.', characterCount: 'Characters: {n}', textEmptyResult: 'Results appear here as you type', clear: 'Clear', textCleared: 'Input cleared', useAsInput: 'Use as input', textReused: 'Result used as input', kanaConvert: 'Kana conversion', hiragana: 'Hiragana', katakana: 'Katakana', halfwidthKana: 'Half-width kana', widthConvert: 'Full / half width', digitsOnly: 'Half-width digits only', keepKanaWidth: 'Keep kana and Japanese punctuation as typed', conversionTargets: 'Conversion targets', letters: 'Letters', digits: 'Numbers', symbols: 'Symbols', spaces: 'Spaces', kanaWidthNote: 'By default, kana and Japanese punctuation are converted too.', fullwidth: 'Full width', halfwidth: 'Half width',
+          buildInfo: 'App information', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at', licenseTextTitle: 'Full license text',
           helpBasicsTitle: 'Basics', helpStep1: 'Choose Date, Time, or Text.', helpStep2: 'Conversion results update automatically when you change an input.', helpStep3: 'Where a Copy button is available, it copies only that result.',
           helpDateTitle: 'Date calculations', helpDateWeekdays: 'Weekday counts exclude Saturday and Sunday only; public holidays are not considered.', helpDateMonthEnd: 'When adding months or years and the same day does not exist, the result is clamped to the final day of that month.', helpDateEra: 'Japanese era conversion supports Meiji, Taisho, Showa, Heisei, and Reiwa from January 1, 1873 onward.',
           helpTimeTitle: 'World clock and time-zone conversion', helpTimeDevice: 'The world clock and converter use your device clock and the time-zone data provided by your browser.', helpTimeCities: 'Only the cities you add are stored on this device. Date and time values entered in the converter are not stored.', helpTimeDst: 'If a local time does not exist during a clock transition, the converter shows an error. If a local time occurs twice, you can choose the first or second occurrence. Current time and startup select the occurrence matching the actual current time.', helpTimeCopyIso: 'Copy ISO copies the destination date/time as YYYY-MM-DDTHH:mm±HH:mm. It includes the minute-precision time and UTC offset, so repeated local times remain distinct.', helpTimePrecision: 'Time input has minute precision. Historical offsets containing seconds and destination years outside 0001–9999 show a limitation message.', helpTextTitle: 'Text conversion', helpTextKana: 'Kana conversion shows hiragana, katakana, and half-width kana from the same input.', helpTextWidth: 'Full / half width lets you choose letters, numbers, symbols, and spaces separately. Kanji, emoji, and other characters outside the target range are preserved.', helpTextReuse: 'Use as input replaces the input with a result so you can continue converting. Copy preserves leading and trailing spaces and line breaks.', helpTextUndo: 'Use as input and Clear can be undone while the Undo message is visible. Editing or another replacement makes the previous Undo unavailable.', helpTextNoHistory: 'Entered text and conversion history are not saved.',
-          helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'The app does not send or store the dates or text you enter. Your browser may restore form fields on reload or when you go back.', helpOffline: 'Required code is embedded in the distributable HTML and the app performs no runtime network requests.',
+          helpBusinessDays: 'The business-day calculator excludes the due or reference date. It skips weekends and closures you enter and lists the dates it skipped. Holidays are not added automatically.', helpDigitsOnly: 'Half-width digits only changes full-width 0–9, leaving kana, punctuation and other text unchanged. Use Conversion targets to customize width conversion.',
+          helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'The app does not send or store the dates or text you enter. Your browser may restore form fields on reload or when you go back.', helpOffline: 'The downloaded HTML works offline.',
           helpNotesTitle: 'Notes', helpNoteClock: 'The world clock uses your device clock, so an incorrect device time will also affect displayed times.',
           invalidDate: 'Enter a valid date.', invalidQuantity: 'Enter a whole number of zero or more.', resultOutOfRange: 'The calculated date is outside the date range supported by the browser.', referenceBeforeStart: 'The reference date must be on or after the start date.', unsupportedEraDate: 'Dates before January 1, 1873 are outside the supported range.', invalidEraDate: 'That date does not exist within the selected era.', invalidEraInput: 'Enter a valid era, year, month, and day.',
           dayUnit: 'day', daysUnit: 'days', weekUnit: 'weeks', monthUnit: 'months', yearUnit: 'years', fullYears: '{n} full years', earlierSuffix: 'earlier', laterSuffix: 'later',
@@ -1114,6 +1199,56 @@
           if (day !== 0 && day !== 6) weekdays += 1;
         }
         return weekdays * sign;
+      }
+      function parseBusinessHolidays(raw) {
+        // Bound pasted text and distinct dates before running live calculations.
+        if (raw.length > 16000) return { days: null, error: 'holidayInputTooLarge', line: null };
+        const days = new Set();
+        const lines = raw.split(/\r\n|\n|\r/);
+        for (let i = 0; i < lines.length; i += 1) {
+          const value = lines[i].trim();
+          if (!value) continue;
+          const date = parseYmd(value);
+          if (!date) return { days: null, error: 'invalidHolidayDate', line: i + 1 };
+          days.add(date.value);
+          if (days.size > 366) return { days: null, error: 'tooManyHolidays', line: null };
+        }
+        return { days, error: null, line: null };
+      }
+      function calculateBusinessDate(base, signedOffset, days = [], previewLimit = 20) {
+        if (!base || !Number.isSafeInteger(signedOffset) || Math.abs(signedOffset) > 100000) return null;
+        const limit = Number.isInteger(previewLimit) ? Math.max(0, Math.min(900, previewLimit)) : 20;
+        const first = utcCalendarDate(1, 1, 1).getTime() / DAY_MS;
+        const last = utcCalendarDate(9999, 12, 31).getTime() / DAY_MS;
+        const startDay = base.date.getTime() / DAY_MS;
+        if (!Number.isInteger(startDay) || startDay < first || startDay > last) return null;
+        // Work on UTC day numbers: this avoids DST and keeps even the 100,000-day limit inexpensive.
+        const holidays = new Set();
+        for (const value of days) {
+          const date = parseYmd(value);
+          if (!date) return null;
+          holidays.add(date.date.getTime() / DAY_MS);
+        }
+        const step = Math.sign(signedOffset);
+        let remaining = Math.abs(signedOffset);
+        let cursor = startDay;
+        let skippedWeekendCount = 0;
+        let skippedHolidayCount = 0;
+        const skipped = [];
+        while (remaining) {
+          cursor += step; // The base day itself is never counted.
+          if (cursor < first || cursor > last) return null;
+          const weekday = ((cursor + 4) % 7 + 7) % 7; // 1970-01-01 was a Thursday.
+          const weekend = weekday === 0 || weekday === 6;
+          if (weekend || holidays.has(cursor)) {
+            // A manually listed Saturday or Sunday is still only one skipped date.
+            if (weekend) skippedWeekendCount += 1;
+            else skippedHolidayCount += 1;
+            if (skipped.length < limit) skipped.push({ value: addDays(base, cursor - startDay).value, reason: weekend ? 'weekend' : 'holiday' });
+          } else remaining -= 1;
+        }
+        const skippedCount = skippedWeekendCount + skippedHolidayCount;
+        return { date: addDays(base, cursor - startDay), skipped, skippedCount, skippedWeekendCount, skippedHolidayCount, omittedCount: skippedCount - skipped.length };
       }
       function weekdayName(ymd) {
         return new Intl.DateTimeFormat(language === 'ja' ? 'ja-JP' : 'en-US', { weekday: 'short', timeZone: 'UTC' }).format(ymd.date);
@@ -1504,13 +1639,13 @@
       function fullwidthCategory(char) {
         const cp=char.codePointAt(0); if (cp===0x3000) return 'spaces'; if ((cp>=0xFF21&&cp<=0xFF3A)||(cp>=0xFF41&&cp<=0xFF5A)) return 'letters'; if (cp>=0xFF10&&cp<=0xFF19) return 'digits'; if (cp>=0xFF01&&cp<=0xFF5E) return 'symbols'; return null;
       }
-      function widthOptions() { return { letters: $('#widthLetters').checked, digits: $('#widthDigits').checked, symbols: $('#widthSymbols').checked, spaces: $('#widthSpaces').checked }; }
+      function widthOptions() { return { letters: $('#widthLetters').checked, digits: $('#widthDigits').checked, symbols: $('#widthSymbols').checked, spaces: $('#widthSpaces').checked, keepKana: $('#keepKanaWidth')?.checked }; }
       function toFullwidthText(text, options) {
-        const kanaNormalized = normalizeHalfwidthKana(text);
+        const kanaNormalized = options.keepKana ? String(text) : normalizeHalfwidthKana(text);
         return Array.from(kanaNormalized, char => { const category=asciiCategory(char); if (!category || !options[category]) return char; if (category==='spaces') return '\u3000'; return String.fromCodePoint(char.codePointAt(0)+0xFEE0); }).join('');
       }
       function toHalfwidthText(text, options) {
-        const kanaConverted = Array.from(String(text), halfwidthKanaChar).join('');
+        const kanaConverted = options.keepKana ? String(text) : Array.from(String(text), halfwidthKanaChar).join('');
         return Array.from(kanaConverted, char => { const category=fullwidthCategory(char); if (!category || !options[category]) return char; if (category==='spaces') return ' '; return String.fromCodePoint(char.codePointAt(0)-0xFEE0); }).join('');
       }
       // Keep actual text separate from translated empty messages and date placeholders.
@@ -1579,6 +1714,47 @@
         if (!result) { setError(error, t('resultOutOfRange')); $('#addResultMain').textContent = '—'; $('#addResultCopy').textContent = ''; return; }
         setError(error); const formatted = formatDate(result); $('#addResultMain').textContent = formatted; $('#addResultCopy').textContent = formatted;
       }
+      function updateBusinessDeadline() {
+        const dueInput = $('#businessDue'); const daysInput = $('#businessDays'); const holidayInput = $('#businessHolidays');
+        if (!dueInput || !daysInput || !holidayInput) return;
+        const main = $('#businessResultMain'); const copy = $('#businessResultCopy');
+        const error = $('#businessError'); const details = $('#businessSkippedDetails'); const list = $('#businessSkipped');
+        [dueInput, daysInput, holidayInput].forEach(input => input.removeAttribute('aria-invalid'));
+        setError(error);
+        list.textContent = '';
+        function clearResult(message = '', input) {
+          if (input) input.setAttribute('aria-invalid', 'true');
+          main.textContent = '—'; copy.textContent = '';
+          details.hidden = true; details.open = false;
+          setError(error, message);
+        }
+
+        const rawHolidayDates = holidayInput.value || '';
+        const holidayDates = parseBusinessHolidays(rawHolidayDates);
+        if (holidayDates.error) return clearResult(t(holidayDates.error, { line: holidayDates.line }), holidayInput);
+        const quantityText = daysInput.value.trim();
+        const quantity = Number(quantityText);
+        if (!/^\d+$/.test(quantityText) || quantity < 1 || quantity > 366) return clearResult(t('businessDaysError'), daysInput);
+        const due = parseYmd(dueInput.value);
+        if (!due) {
+          if (!dueInput.value && !dueInput.validity?.badInput) return clearResult();
+          return clearResult(t('invalidDate'), dueInput);
+        }
+        const result = calculateBusinessDate(due, -quantity, holidayDates.days, 800);
+        if (!result?.date) return clearResult(t('resultOutOfRange'), dueInput);
+
+        main.textContent = copy.textContent = formatDate(result.date);
+        details.hidden = result.skippedCount === 0;
+        if (details.hidden) { details.open = false; return; }
+        $('#businessSkippedSummary').textContent = t('businessSkipped', { n: result.skippedCount });
+        list.replaceChildren(...result.skipped.map(skipped => {
+          const item = document.createElement('li');
+          const date = document.createElement('time'); date.dateTime = skipped.value; date.textContent = skipped.value;
+          const reason = document.createElement('span'); reason.textContent = t(skipped.reason === 'weekend' ? 'businessWeekend' : 'businessHoliday');
+          item.append(date, reason);
+          return item;
+        }));
+      }
       function updateElapsed() {
         const start = parseYmd($('#elapsedStart').value); const end = parseYmd($('#elapsedEnd').value); const error = $('#elapsedError');
         if (!start || !end) { setError(error, t('invalidDate')); $('#elapsedMain').textContent = $('#elapsedCalendar').textContent = $('#elapsedDays').textContent = '—'; return; }
@@ -1623,7 +1799,7 @@
         ERAS.forEach(era => { const option = document.createElement('option'); option.value = era.id; option.textContent = t(era.key); select.append(option); });
         select.value = ERAS.some(era => era.id === current) ? current : 'reiwa'; updateEraLimits();
       }
-      function refreshAllResults() { updateBetween(); updateAdd(); updateElapsed(); updateWesternToEra(); updateEraToWestern(); updateTextConversions(); }
+      function refreshAllResults() { updateBetween(); updateAdd(); updateBusinessDeadline(); updateElapsed(); updateWesternToEra(); updateEraToWestern(); updateTextConversions(); }
       function applyLanguage() {
         document.documentElement.lang = language;
         $$('[data-i18n]').forEach(element => { element.textContent = t(element.dataset.i18n); });
@@ -1696,6 +1872,7 @@
       $('#swapDatesButton').addEventListener('click', () => { const start = $('#betweenStart').value; $('#betweenStart').value = $('#betweenEnd').value; $('#betweenEnd').value = start; updateBetween(); });
       ['betweenStart','betweenEnd','countBothEndpoints'].forEach(id => $(`#${id}`).addEventListener('input', updateBetween));
       ['addBaseDate','addQuantity','addUnit','addDirection'].forEach(id => $(`#${id}`).addEventListener('input', updateAdd));
+      ['businessDue','businessDays','businessHolidays'].forEach(id => $(`#${id}`)?.addEventListener('input', updateBusinessDeadline));
       ['elapsedStart','elapsedEnd'].forEach(id => $(`#${id}`).addEventListener('input', updateElapsed));
       $('#gregorianDate').addEventListener('input', updateWesternToEra);
       $('#eraSelect').addEventListener('change', () => { updateEraLimits(); updateEraToWestern(); });
@@ -1726,7 +1903,12 @@
       document.addEventListener('pointerdown', event => { if (!event.target.closest('.city-search-wrap')) hideCitySearchResults(); });
       window.setInterval(() => renderWorldClocks(new Date()), 30000);
       $('#textInput').addEventListener('input', () => { textInputRevision+=1; updateTextConversions(); });
-      ['widthLetters','widthDigits','widthSymbols','widthSpaces'].forEach(id => $(`#${id}`).addEventListener('input', updateTextConversions));
+      ['widthLetters','widthDigits','widthSymbols','widthSpaces','keepKanaWidth'].forEach(id => $(`#${id}`)?.addEventListener('input', updateTextConversions));
+      $('#digitsOnlyButton')?.addEventListener('click', () => {
+        ['widthLetters','widthSymbols','widthSpaces'].forEach(id => { $(`#${id}`).checked = false; });
+        $('#widthDigits').checked = true; $('#keepKanaWidth').checked = true;
+        updateTextConversions();
+      });
       $('#clearTextButton').addEventListener('click', () => replaceTextInput('', 'textCleared'));
       $$('[data-reuse-target]').forEach(button => button.addEventListener('click', () => reuseTextResult(button.dataset.reuseTarget)));
 

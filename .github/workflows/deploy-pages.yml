@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   build:
@@ -27,21 +27,38 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
 
-      - name: Identify a version bump on main
+      - name: Identify a version bump in this push to main
+        if: github.event_name == 'push'
         id: version
         shell: pwsh
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          FORCED_PUSH: ${{ github.event.forced }}
         run: |
-          $new = (Get-Content app.config.json -Raw | ConvertFrom-Json).version
-          $oldJson = git show 'HEAD^1:app.config.json'
-          if ($LASTEXITCODE -ne 0) { throw 'Cannot identify the previous main version.' }
+          $previous = $env:BEFORE_SHA
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -ne $env:GITHUB_SHA) { throw 'Checkout does not match the push SHA.' }
+          if ($previous -notmatch '^[0-9a-f]{40}$' -or $previous -match '^0{40}$' -or $env:FORCED_PUSH -eq 'true') {
+            throw 'Cannot determine a trusted pre-push main commit.'
+          }
+          $type = git cat-file -t $previous
+          if ($LASTEXITCODE -ne 0 -or $type -ne 'commit') { throw 'The pre-push SHA is not an available commit.' }
+          git merge-base --is-ancestor $previous $head
+          if ($LASTEXITCODE -ne 0) { throw 'The pre-push commit is not an ancestor of the push SHA.' }
+
+          $oldJson = git show "${previous}:app.config.json"
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot read the pre-push version.' }
           $old = ($oldJson -join "`n" | ConvertFrom-Json).version
+          $new = (Get-Content app.config.json -Raw | ConvertFrom-Json).version
+          $versionPattern = '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          if ($old -isnot [string] -or $new -isnot [string] -or $old -notmatch $versionPattern -or $new -notmatch $versionPattern) {
+            throw 'The old and new release versions must use numeric MAJOR.MINOR.PATCH.'
+          }
           if ($new -ne $old) {
-            if ($new -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' -or [version]$new -le [version]$old) {
-              throw "Release version must increase from $old to a numeric MAJOR.MINOR.PATCH."
-            }
+            if ([version]$new -le [version]$old) { throw "Release version must increase from $old." }
             "tag=v$new" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           }
 
@@ -125,7 +142,7 @@ jobs:
 
   release:
     # Never publish from a PR artifact or from a deployment of a different commit.
-    if: github.ref == 'refs/heads/main' && needs.build.outputs.release-tag != ''
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.release-tag != ''
     needs: [build, deploy]
     runs-on: ubuntu-latest
     timeout-minutes: 12

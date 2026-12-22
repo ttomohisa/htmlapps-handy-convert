@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
-const buildSelector = 'details.app-info';
+const buildSelector = 'details.build-details';
 
 
 async function prepareApp(page, width, label) {
@@ -90,15 +90,31 @@ async function main() {
         await page.locator('#helpButton').click();
         const visibleHelpText = await page.locator('#helpDialog').innerText();
         assert.doesNotMatch(visibleHelpText, /(?:EN\s*\/\s*JA|JA\s*[\/／]\s*EN|ヘッダーのEN|Use EN in the header)/, label + ': redundant language instructions removed');
+        assert.doesNotMatch(visibleHelpText, /閉じるボタン・Escapeキー|Close button.{0,70}Escape/i, label + ': redundant close instruction removed');
 
             const body = page.locator('#helpDialog .dialog-body');
             assert.ok(await body.evaluate(el => el.lastElementChild.contains(document.querySelector('#buildVersion'))), label + ': build is final body child');
             assert.equal(await page.locator(buildSelector).count(), 1, label);
             assert.equal(await page.locator(buildSelector).isVisible(), true, label);
+            const appInfoStyles = await page.locator(buildSelector).evaluate(el => {
+              const css = getComputedStyle(el), summary = getComputedStyle(el.querySelector('summary'));
+              return {
+                sideBorders: [css.borderLeftWidth, css.borderRightWidth],
+                radius: css.borderRadius,
+                background: css.backgroundColor,
+                summaryHeight: parseFloat(summary.minHeight),
+                rows: Array.from(el.querySelectorAll('.about-row'), row => getComputedStyle(row).display),
+              };
+            });
+            assert.deepEqual(appInfoStyles.sideBorders, ['0px', '0px'], label + ': neutral app-info dividers only');
+            assert.equal(appInfoStyles.radius, '0px', label + ': app info is not a rounded box');
+            assert.equal(appInfoStyles.background, 'rgba(0, 0, 0, 0)', label + ': app info no card tint');
+            assert.ok(appInfoStyles.summaryHeight >= 44, label + ': app-info target is large enough');
+            assert.deepEqual(appInfoStyles.rows, ['grid', 'grid', 'grid'], label + ': three app-info field rows');
             for (const id of ['buildVersion', 'builtAt']) assert.equal(await page.locator('#' + id).count(), 1, label);
 
             if (await page.locator(buildSelector).getAttribute('open') === null) {
-              const summary = page.locator(buildSelector).locator('summary');
+              const summary = page.locator(buildSelector + ' > summary');
               await summary.focus();
               await page.keyboard.press('Enter');
               assert.equal(await page.locator(buildSelector).getAttribute('open'), '', label);
@@ -119,6 +135,16 @@ async function main() {
             if (file === 'dist/index.html' && [1360, 320].includes(width)) {
               await page.screenshot({ path: path.join(results, `help-${language}-${width}.png`) });
             }
+            // Make sure opening the license below the build rows neither clips Help nor hides its close control.
+            const mit = page.locator(buildSelector + ' .license-details');
+            assert.equal(await mit.getAttribute('open'), null, label + ': license collapsed by default');
+            await mit.locator('summary').click();
+            assert.match(await mit.locator('pre').innerText(), /MIT License[\s\S]*THE SOFTWARE IS PROVIDED "AS IS"/, label + ': full offline license');
+            await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
+            assert.ok(await body.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': expanded license width');
+            assert.equal(await page.locator('#closeHelpButton').isVisible(), true, label + ': close stays visible');
+            await mit.locator('summary').click();
+            assert.equal(await mit.getAttribute('open'), null, label + ': license toggles closed');
             const dialogBox = await page.locator('#helpDialog').boundingBox();
             assert.ok(finalBox.y >= dialogBox.y - 1 && finalBox.y + finalBox.height <= dialogBox.y + dialogBox.height + 1, label + ': final item inside dialog');
             assert.ok(dialogBox.y > 1, label + ': top coordinate is genuine backdrop');
@@ -129,6 +155,7 @@ async function main() {
             assert.equal(await page.evaluate(() => scrollY), beforeScroll, label + ': background locked');
             await page.keyboard.press('Escape');
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': Escape');
+            assert.ok(await page.locator('#helpButton').evaluate(el => el === document.activeElement), label + ': returns focus to Help');
             await page.locator('#helpButton').click();
             await page.locator('#closeHelpButton').click();
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': reopen and Close');

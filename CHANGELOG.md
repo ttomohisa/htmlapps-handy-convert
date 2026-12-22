@@ -5,7 +5,10 @@
 - Open directly on the active date, time or text tools; replace the repeated introduction and nested decoration with a compact category strip, distinct inputs and lightly marked results. Keep the app’s four-part icon and desktop local-processing shield.
 - Put the world clock and converter side by side on wide screens. On phones, including touch landscape, keep the bottom navigation, larger touch targets and full title. Show version, MIT License and actual UTC build time at the end of Help; the desktop footer links to GitHub.
 - Fix city-search keyboard cancellation: Escape dismisses the menu without selecting a hidden suggestion on Enter. Tabbing away dismisses it, and refreshing a clock no longer drops focus on its remove action.
-- No new converter, dependency, storage key or runtime request. Existing language, last category, and saved world-clock cities carry over.
+- Add a one-click digit-only width option and independent preservation of kana and Japanese punctuation. Previous defaults and the standalone kana converter are unchanged.
+- Count backward from a reference date in business days. Exclude weekends and manually entered closure dates, and show a list of the dates skipped.
+- Remove colored result edges and the redundant Help dismissal note. Match the shared application-info rows and include full MIT License text offline.
+- No new dependency, storage key or runtime request. Existing language, last category, and saved world-clock cities carry over.
 
 ## 1.0.3 - 2026-10-27
 

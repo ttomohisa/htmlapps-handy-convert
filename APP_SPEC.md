@@ -105,6 +105,13 @@ Requirements:
 - include weekday in displayed results,
 - provide Copy for textual results.
 
+### Business-day deadline (v1.1.0)
+
+- The user provides a reference date and an integer from 1 to 366. Count strictly backward, starting on the previous calendar day regardless of the reference day of week.
+- Skip Saturdays, Sundays and up to 366 distinct, manually supplied closure dates. Accept one strict `YYYY-MM-DD` date per line; ignore blank lines, trim surrounding whitespace and deduplicate. Validation rejects the entire list and identifies a malformed line. Reject text exceeding 16,000 characters or a result outside years 0001–9999.
+- UTC calendar arithmetic avoids DST effects. List every skipped date in descending order and identify each as a weekend or closure. A date that is both is counted once, as a weekend. No holiday data is fetched automatically. Inputs are not stored.
+- Copy the displayed deadline. An empty or invalid calculation clears both previous output and copy state.
+
 ## 6. Time tools
 
 ### 6.1 World clock (implemented in v0.3.0)
@@ -142,7 +149,7 @@ Outputs:
 - half-width Latin letters/digits/selected punctuation/spaces,
 - full-width Latin letters/digits/selected punctuation/spaces.
 
-Detailed width-conversion settings may independently include/exclude letters, digits, punctuation, and spaces.
+Detailed width-conversion settings may independently include/exclude letters, digits, punctuation, and spaces. When enabled, **Keep kana and Japanese punctuation as typed** skips the existing kana and punctuation width-normalization pass without changing the separate kana conversions. The default remains off. **Half-width digits only** selects digits as the only target and enables preservation; it never overwrites the source.
 
 Do not apply broad Unicode normalization to the entire string when that would change characters outside the selected conversion scope.
 
@@ -167,14 +174,13 @@ Input text is never persisted.
 - No analytics, telemetry, remote fonts, API calls, CDN assets, or hidden update checks.
 - No login or server-side storage.
 - User-entered dates and text are not persisted.
-- Language, active category, and future world-clock city preferences may be stored locally.
+- Language, active category and selected world-clock cities may be stored locally.
 
 ## 10. Non-goals
 
-v1.0 does not include:
+Current non-goals include:
 
-- public-holiday calendars,
-- business calendars beyond excluding Saturday/Sunday,
+- automatic public-holiday calendars or country-specific schedules (manually entered closures are supported),
 - currency or unit conversion,
 - Base64 / URL encoding / JSON / hashes,
 - QR codes,
@@ -260,4 +266,4 @@ The Text category must preserve characters outside the intended conversion range
 ## Shared mobile footer and Help build information
 
 - Hide the informational footer and local-processing badge on phones (width ≤600px or coarse-pointer landscape up to 940×520); keep the three functional bottom category buttons and Help. On desktop the local-processing shield remains at the top right of the working area. Both clock tools fit alongside one another at widths of 1000px or more.
-- The existing build-information disclosure is the final item inside the scrollable Help body, on desktop and mobile. Show the configured version, MIT License and the generated manifest timestamp in UTC (not page-open time).
+- The build disclosure is the final item in the scrollable Help body. It uses the shared information icon, right-hand chevron, and two-column detail rows. Show the configured version, MIT License, generated manifest UTC timestamp (not page-open time), and the full license in a nested disclosure. Retain Escape, close button and backdrop dismissal without describing the modes in the UI.
