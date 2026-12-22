@@ -27,7 +27,8 @@ test('Help retains its bounded shell and separately scrollable content', () => {
 });
 
 test('initial version labels match the release config before initialization', () => {
-  assert.equal(source.match(/id="versionBadge">([^<]+)/)[1], `v${config.version}`);
+  assert.doesNotMatch(source.match(/<header[\s\S]*?<\/header>/)[0], /versionBadge|footerVersion|buildVersion/);
+  assert.equal(source.match(/id="footerVersion">([^<]+)/)[1], `v${config.version}`);
   assert.equal(source.match(/id="buildVersion">([^<]+)/)[1], config.version);
 });
 

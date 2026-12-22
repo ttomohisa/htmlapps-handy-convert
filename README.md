@@ -16,7 +16,9 @@ GitHub Pages delivers the initial HTML. After it loads, date calculations, world
 
 [![Handy Convert screenshot](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-handy-convert/)
 
-Use EN / JA in the header to switch languages. Entered date/time and selected source/destination zones are preserved, including matching zones.
+Choose **Date**, **Time**, or **Text** to start. On a phone the same three categories stay at the bottom. In **Time**, the world clock and time-zone converter sit side by side on wider screens. The **?** button opens Help; its final **App information** section shows the version, MIT license and actual build time in UTC. On desktop the footer also links to the source.
+
+Use EN / JA in the header to switch languages. Switching languages preserves the date/time and source/destination zones you are working with. The app does not store those inputs. A browser may independently restore form fields on reload or Back.
 
 While Help is open, the background stays still and only the content scrolls. Use Close, Escape, or click the backdrop to return.
 
@@ -84,6 +86,8 @@ The world clock uses your device clock. If the device time is incorrect, the dis
 - Use as input and Clear show a short-lived **Undo**. Undo restores the previous text only until you edit or replace the input again; no input or conversion history is saved.
 
 ## Publish with GitHub Pages
+
+For automatic version tags, release downloads, checksums and verification after merge, see [Releases](docs/RELEASING.md).
 
 The repository includes a workflow that verifies the standalone build and deploys `dist/` to GitHub Pages.
 

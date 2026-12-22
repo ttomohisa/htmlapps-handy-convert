@@ -7,7 +7,7 @@
 - **English subtitle:** Date, time & text utilities
 - **Repository:** `ttomohisa/htmlapps-handy-convert`
 - **Browser Kitty path:** `/tools/handy-convert/`
-- **Current implementation version:** v1.0.3
+- **Current implementation version:** v1.1.0
 - **Release artifacts:** checked-in `handy-convert.html`, generated `dist/index.html`, and `dist/index.self-extract.html`
 
 ## 2. Purpose
@@ -197,7 +197,7 @@ v1.0 does not include:
 - Respect `prefers-reduced-motion`.
 - The header language button shows EN / JA for the target language, with localized title and accessible label (`英語に切り替え` / `Switch to Japanese`); the exact local-processing badge and Help remain bilingual.
 - Help dialog closes with its close button, Escape, and backdrop click. While a native modal is open, both document scroll containers are locked; the existing Help body remains independently scrollable. Closing restores normal page scrolling without a JavaScript lock to clean up.
-- Initial header and build-information version labels match the app configuration before initialization.
+- The bilingual application header shows the same untruncated product title, mark, language button, and Help button, with no version badge or hero. The desktop footer and final Help disclosure carry the release version instead.
 - Long labels must not create horizontal scrolling in Japanese or English.
 - Interactive controls should provide comfortable touch targets on smartphones.
 - Text conversion shows a clear empty-result message and a live character count.
@@ -210,9 +210,9 @@ v1.0 does not include:
 - Direct `file://` opening is required.
 - No runtime dependency is allowed.
 
-## 13. Current v1.0.0 implementation scope
+## 13. Stable conversion scope (since v1.0.0)
 
-Release status: v1.0.0 is the first stable release of the planned Date / Time / Text scope. No new product feature was added during the final release pass; the release was promoted after documentation, packaging, regression, and edge-case verification.
+v1.0.0 was the first stable release of the planned Date / Time / Text scope. No new product feature was added during the final release pass; the release was promoted after documentation, packaging, regression, and edge-case verification.
 
 Implemented now:
 
@@ -259,5 +259,5 @@ The Text category must preserve characters outside the intended conversion range
 
 ## Shared mobile footer and Help build information
 
-- Hide only the informational page footer at the existing smartphone breakpoint (600px); preserve functional bottom navigation/actions and Help controls.
-- The existing build-information disclosure is the final item inside the scrollable Help body, retaining its metadata IDs, population, and desktop/mobile availability.
+- Hide the informational footer and local-processing badge on phones (width ≤600px or coarse-pointer landscape up to 940×520); keep the three functional bottom category buttons and Help. On desktop the local-processing shield remains at the top right of the working area. Both clock tools fit alongside one another at widths of 1000px or more.
+- The existing build-information disclosure is the final item inside the scrollable Help body, on desktop and mobile. Show the configured version, MIT License and the generated manifest timestamp in UTC (not page-open time).

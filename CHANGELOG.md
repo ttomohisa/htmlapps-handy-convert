@@ -1,14 +1,17 @@
 # Changelog
 
+## 1.1.0 - 2026-12-22
+
+- Open directly on the active date, time or text tools; replace the repeated introduction and nested decoration with a compact category strip, distinct inputs and lightly marked results. Keep the app’s four-part icon and desktop local-processing shield.
+- Put the world clock and converter side by side on wide screens. On phones, including touch landscape, keep the bottom navigation, larger touch targets and full title. Show version, MIT License and actual UTC build time at the end of Help; the desktop footer links to GitHub.
+- Fix city-search keyboard cancellation: Escape dismisses the menu without selecting a hidden suggestion on Enter. Tabbing away dismisses it, and refreshing a clock no longer drops focus on its remove action.
+- No new converter, dependency, storage key or runtime request. Existing language, last category, and saved world-clock cities carry over.
+
 ## 1.0.3 - 2026-10-27
 
 - Keep the header version badge visible at narrow widths by truncating only the app title.
 - Remove redundant language-switching instructions from Japanese and English Help.
 
-
-## Unreleased
-
-- Hide the informational page footer at the existing smartphone breakpoint and move the unchanged build information to the end of Help. Preserve native disclosure and dialog dismissal.
 
 ## [1.0.2] - 2026-10-11
 
