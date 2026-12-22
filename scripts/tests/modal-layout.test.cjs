@@ -27,15 +27,15 @@ test('Help retains its bounded shell and separately scrollable content', () => {
 });
 
 test('initial version labels match the release config before initialization', () => {
-  assert.equal(source.match(/id="versionBadge">([^<]+)/)[1], `v${config.version}`);
+  assert.doesNotMatch(source.match(/<header[\s\S]*?<\/header>/)[0], /versionBadge|footerVersion|buildVersion/);
+  assert.equal(source.match(/id="footerVersion">([^<]+)/)[1], `v${config.version}`);
   assert.equal(source.match(/id="buildVersion">([^<]+)/)[1], config.version);
 });
 
-test('Help explains dismissal in both languages', () => {
+test('Help omits the redundant dismissal instruction', () => {
   const help = source.match(/<!-- APP:HELP:BEGIN -->([\s\S]*?)<!-- APP:HELP:END -->/)[1];
-  assert.match(help, /data-i18n="helpDialogScroll"/);
-  assert.match(source, /helpDialogScroll: '[^']*閉じる[^']*Escape[^']*'/);
-  assert.match(source, /helpDialogScroll: '[^']*Close[^']*Escape[^']*'/);
+  assert.doesNotMatch(help, /helpDialogScroll|閉じるボタン・Escapeキー|Escape key to close/);
+  assert.doesNotMatch(source, /helpDialogScroll:/);
 });
 
 test('local-processing badge retains its existing shield icon', () => {

@@ -7,7 +7,7 @@
 - **English subtitle:** Date, time & text utilities
 - **Repository:** `ttomohisa/htmlapps-handy-convert`
 - **Browser Kitty path:** `/tools/handy-convert/`
-- **Current implementation version:** v1.0.3
+- **Current implementation version:** v1.1.0
 - **Release artifacts:** checked-in `handy-convert.html`, generated `dist/index.html`, and `dist/index.self-extract.html`
 
 ## 2. Purpose
@@ -105,6 +105,13 @@ Requirements:
 - include weekday in displayed results,
 - provide Copy for textual results.
 
+### Business-day deadline (v1.1.0)
+
+- The user provides a reference date and an integer from 1 to 366. Count strictly backward, starting on the previous calendar day regardless of the reference day of week.
+- Skip Saturdays, Sundays and up to 366 distinct, manually supplied closure dates. Accept one strict `YYYY-MM-DD` date per line; ignore blank lines, trim surrounding whitespace and deduplicate. Validation rejects the entire list and identifies a malformed line. Reject text exceeding 16,000 characters or a result outside years 0001–9999.
+- UTC calendar arithmetic avoids DST effects. List every skipped date in descending order and identify each as a weekend or closure. A date that is both is counted once, as a weekend. No holiday data is fetched automatically. Inputs are not stored.
+- Copy the displayed deadline. An empty or invalid calculation clears both previous output and copy state.
+
 ## 6. Time tools
 
 ### 6.1 World clock (implemented in v0.3.0)
@@ -142,7 +149,7 @@ Outputs:
 - half-width Latin letters/digits/selected punctuation/spaces,
 - full-width Latin letters/digits/selected punctuation/spaces.
 
-Detailed width-conversion settings may independently include/exclude letters, digits, punctuation, and spaces.
+Detailed width-conversion settings may independently include/exclude letters, digits, punctuation, and spaces. When enabled, **Keep kana and Japanese punctuation as typed** skips the existing kana and punctuation width-normalization pass without changing the separate kana conversions. The default remains off. **Half-width digits only** selects digits as the only target and enables preservation; it never overwrites the source.
 
 Do not apply broad Unicode normalization to the entire string when that would change characters outside the selected conversion scope.
 
@@ -167,14 +174,13 @@ Input text is never persisted.
 - No analytics, telemetry, remote fonts, API calls, CDN assets, or hidden update checks.
 - No login or server-side storage.
 - User-entered dates and text are not persisted.
-- Language, active category, and future world-clock city preferences may be stored locally.
+- Language, active category and selected world-clock cities may be stored locally.
 
 ## 10. Non-goals
 
-v1.0 does not include:
+Current non-goals include:
 
-- public-holiday calendars,
-- business calendars beyond excluding Saturday/Sunday,
+- automatic public-holiday calendars or country-specific schedules (manually entered closures are supported),
 - currency or unit conversion,
 - Base64 / URL encoding / JSON / hashes,
 - QR codes,
@@ -197,7 +203,7 @@ v1.0 does not include:
 - Respect `prefers-reduced-motion`.
 - The header language button shows EN / JA for the target language, with localized title and accessible label (`英語に切り替え` / `Switch to Japanese`); the exact local-processing badge and Help remain bilingual.
 - Help dialog closes with its close button, Escape, and backdrop click. While a native modal is open, both document scroll containers are locked; the existing Help body remains independently scrollable. Closing restores normal page scrolling without a JavaScript lock to clean up.
-- Initial header and build-information version labels match the app configuration before initialization.
+- The bilingual application header shows the same untruncated product title, mark, language button, and Help button, with no version badge or hero. The desktop footer and final Help disclosure carry the release version instead.
 - Long labels must not create horizontal scrolling in Japanese or English.
 - Interactive controls should provide comfortable touch targets on smartphones.
 - Text conversion shows a clear empty-result message and a live character count.
@@ -210,9 +216,9 @@ v1.0 does not include:
 - Direct `file://` opening is required.
 - No runtime dependency is allowed.
 
-## 13. Current v1.0.0 implementation scope
+## 13. Stable conversion scope (since v1.0.0)
 
-Release status: v1.0.0 is the first stable release of the planned Date / Time / Text scope. No new product feature was added during the final release pass; the release was promoted after documentation, packaging, regression, and edge-case verification.
+v1.0.0 was the first stable release of the planned Date / Time / Text scope. No new product feature was added during the final release pass; the release was promoted after documentation, packaging, regression, and edge-case verification.
 
 Implemented now:
 
@@ -259,5 +265,5 @@ The Text category must preserve characters outside the intended conversion range
 
 ## Shared mobile footer and Help build information
 
-- Hide only the informational page footer at the existing smartphone breakpoint (600px); preserve functional bottom navigation/actions and Help controls.
-- The existing build-information disclosure is the final item inside the scrollable Help body, retaining its metadata IDs, population, and desktop/mobile availability.
+- Hide the informational footer and local-processing badge on phones (width ≤600px or coarse-pointer landscape up to 940×520); keep the three functional bottom category buttons and Help. On desktop the local-processing shield remains at the top right of the working area. Both clock tools fit alongside one another at widths of 1000px or more.
+- The build disclosure is the final item in the scrollable Help body. It uses the shared information icon, right-hand chevron, and two-column detail rows. Show the configured version, MIT License, generated manifest UTC timestamp (not page-open time), and the full license in a nested disclosure. Retain Escape, close button and backdrop dismissal without describing the modes in the UI.

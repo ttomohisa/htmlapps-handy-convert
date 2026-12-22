@@ -6,7 +6,7 @@
 
 [日本語版 README](README.ja.md)
 
-A single-HTML utility for everyday date, time-zone, and Japanese-text conversions. It runs in the browser without sending entered dates or text to an external server.
+A single-HTML utility for everyday date, business-day deadline, time-zone, and Japanese-text conversions. It runs in the browser without sending entered dates or text to an external server.
 
 ## 🚀 Live demo
 
@@ -16,20 +16,23 @@ GitHub Pages delivers the initial HTML. After it loads, date calculations, world
 
 [![Handy Convert screenshot](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-handy-convert/)
 
-Use EN / JA in the header to switch languages. Entered date/time and selected source/destination zones are preserved, including matching zones.
+[Business-day calculator on a phone](assets/screenshot-mobile.png)
 
-While Help is open, the background stays still and only the content scrolls. Use Close, Escape, or click the backdrop to return.
+Choose **Date**, **Time**, or **Text** to start. On a phone the same three categories stay at the bottom. In **Time**, the world clock and time-zone converter sit side by side on wider screens. The **?** button opens Help; its final **App information** section shows the version, actual build time in UTC, and the full MIT License. On desktop the footer also links to the source.
+
+Use EN / JA in the header to switch languages. Switching languages preserves the date/time and source/destination zones you are working with. The app does not store those inputs. A browser may independently restore form fields on reload or Back.
 
 ## Features
 
 - **Compare two dates** — See total days, weeks and days, calendar elapsed period, and weekday count between two dates.
 - **Move forward or backward from a date** — Add or subtract days, weeks, months, or years, with end-of-month clamping where necessary.
+- **Work back to a deadline** — Count business days backward while skipping weekends and your own list of holiday or closure dates.
 - **Check age or elapsed calendar time** — Show years, months, days, and total elapsed days from a start date to a reference date.
 - **Convert Gregorian and Japanese eras** — Convert dates between Gregorian years and Meiji, Taisho, Showa, Heisei, or Reiwa, including era-boundary validation.
 - **Use a local world clock** — Add cities, search by city name, compare day context and UTC offsets, and keep only your selected city list on the device.
 - **Convert time zones accurately** — Convert a local date/time between cities using browser-provided IANA time-zone data, including daylight-saving gaps and repeated local times.
 - **Convert Japanese kana from one input** — Show hiragana, katakana, and half-width kana results together.
-- **Convert full-width and half-width text** — Choose whether letters, numbers, symbols, and spaces are converted while leaving unrelated Unicode characters intact.
+- **Convert full-width and half-width text** — Convert only the digits in an address with one click, or choose whether letters, numbers, symbols, spaces, and kana or Japanese punctuation are converted.
 - **Japanese / English and mobile-friendly UI** — Use the same app on desktop or smartphone with dedicated Date / Time / Text navigation.
 - **Local, single-HTML operation** — No runtime CDN, analytics, telemetry, remote font, or external API is required.
 
@@ -62,6 +65,7 @@ This app has no third-party runtime package dependencies, so the normal build do
 
 - **Between two dates** — Choose a start and end date to see days, weeks + days, calendar elapsed period, and weekdays. Enable **Count both start and end dates** when inclusive counting is required.
 - **Add / subtract** — Enter a base date, amount, unit, and direction. Month/year moves clamp to the last valid day when the destination month does not contain the same day.
+- **Count back in business days** — Enter a reference date and the number of business days before it (1–366). The reference date is not counted. Weekends are excluded; enter holidays or closures as one `YYYY-MM-DD` date per line (up to 366 distinct dates). Holidays are not added automatically. Open **Skipped dates** to see each exclusion, newest first. The date and closure list are not saved by the app.
 - **Age / elapsed period** — Enter a start or birth date and a reference date. The result is a calendar elapsed period, not a legal-age determination.
 - **Gregorian / Japanese era** — Convert in either direction. The supported historical range begins on January 1, 1873.
 
@@ -77,13 +81,15 @@ The world clock uses your device clock. If the device time is incorrect, the dis
 ### Text
 
 - Type or paste text once to see **hiragana**, **katakana**, and **half-width kana** results.
-- Full-width / half-width conversion can target **letters**, **numbers**, **symbols**, and **spaces** independently.
+- In **Full / half width**, choose **Half-width digits only** to change e.g. `アオイハイツ２０３号` to `アオイハイツ203号` in the Half width result. The source stays untouched. For other combinations, open **Conversion targets** and choose letters, numbers, symbols and spaces independently. Check **Keep kana and Japanese punctuation as typed** to leave those characters unchanged in width results; the three Kana conversion results are unaffected.
 - Kanji, emoji, and other characters outside the selected conversion ranges are preserved.
 - **Use as input** beside each result lets you chain conversions, for example katakana → full width → half width → hiragana. It is disabled for empty or unchanged results.
 - Copy preserves the exact text, including leading/trailing spaces, line breaks, and a literal em dash. Whitespace-only results are valid.
 - Use as input and Clear show a short-lived **Undo**. Undo restores the previous text only until you edit or replace the input again; no input or conversion history is saved.
 
 ## Publish with GitHub Pages
+
+For automatic version tags, release downloads, checksums and verification after merge, see [Releases](docs/RELEASING.md).
 
 The repository includes a workflow that verifies the standalone build and deploys `dist/` to GitHub Pages.
 
