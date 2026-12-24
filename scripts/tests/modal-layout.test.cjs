@@ -21,7 +21,7 @@ test('Help retains its bounded shell and separately scrollable content', () => {
   assert.match(css, /dialog\s*\{[^}]*max-height:\s*min\(760px,\s*calc\(100dvh - 28px\)\)/);
   assert.match(css, /dialog\[open\]\s*\{\s*display:\s*flex;\s*\}/);
   assert.match(css, /\.dialog-body\s*\{[^}]*min-height:\s*0;[^}]*overflow:\s*auto;[^}]*overscroll-behavior:\s*contain;/);
-  assert.match(source, /<dialog id="helpDialog" aria-labelledby="helpDialogTitle">/);
+  assert.match(source, /<dialog id="helpDialog" aria-labelledby="helpDialogTitle" data-bk-panel="help">/);
   assert.match(source, /const openHelpDialog = \(\) => \{ helpDialog\.showModal\(\);/);
   assert.match(source, /\$\('#closeHelpButton'\)\.addEventListener\('click', \(\) => helpDialog\.close\(\)\)/);
 });
