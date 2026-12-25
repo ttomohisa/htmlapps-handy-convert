@@ -34,6 +34,9 @@
 
 ## [Unreleased]
 
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ### Added
 - Added bilingual Copy ISO for the primary time-zone result, including the destination UTC offset at minute precision while keeping localized Copy unchanged.
 - Added localized Use as input actions for all five text results, allowing chained kana and width conversions with guarded Undo.

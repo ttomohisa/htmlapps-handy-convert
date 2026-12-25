@@ -10,7 +10,23 @@ const { gunzipSync } = require('node:zlib');
 const root = path.resolve(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const hash = value => createHash('sha256').update(value).digest('hex');
+function normalizeAboutBuild(value) {
+  return value.replace(/ data-built="\d{4}-\d\d-\d\d \d\d:\d\d UTC" data-revision="(?:[a-f0-9]{40})?"/g, ' data-built="BUILD_TIME" data-revision=""')
+    .replace(/(https:\/\/github\.com\/ttomohisa\/htmlapps-handy-convert)\/tree\/[0-9a-f]{40}(?=["<])/g, '$1')
+    .replace(/(<span data-bk-en>Built<\/span><\/dt><dd>)\d{4}-\d\d-\d\d \d\d:\d\d UTC<\/dd>/g, '$1BUILD_TIME</dd>');
+}
+
+function expandAboutSource() {
+  const script = "$t=[IO.File]::ReadAllText((Join-Path $PWD 'src/index.template.html'));" +
+    "$s=& ./scripts/expand-app-info.ps1 -Template $t;" +
+    "[Console]::Write([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($s)))";
+  const bytes = require('node:child_process').execFileSync('pwsh', ['-NoProfile','-Command',script],
+    {cwd: root, encoding:'utf8', maxBuffer: 12 * 1024 * 1024});
+  return Buffer.from(bytes, 'base64').toString('utf8');
+}
+
 function normalizeBuildTime(html) {
+  html = normalizeAboutBuild(html);
   return html.replace(/(const BUILD_MANIFEST = .*?"generatedAtUtc":)"[^"]+"/, '$1"BUILD_TIME"');
 }
 
@@ -21,13 +37,13 @@ test('checked-in download matches the freshly built release apart from build tim
 
 test('readable release contains the current template with only declared placeholders replaced', () => {
   const readable = read('dist/index.html');
-  let expected = read('src/index.template.html');
+  let expected = expandAboutSource();
   for (const [name, placeholder] of [['APP_CONFIG', '__APP_CONFIG_JSON__'], ['BUILD_MANIFEST', '__BUILD_MANIFEST_JSON__'], ['assetBundle', '__EMBEDDED_ASSET_BUNDLE_JSON__']]) {
     const match = readable.match(new RegExp(`const ${name} = (.*);`));
     assert.ok(match, `${name} is embedded in the readable release`);
     expected = expected.replace(placeholder, () => match[1]);
   }
-  assert.equal(hash(readable), hash(expected), 'The readable release must match the current source.');
+  assert.equal(hash(normalizeAboutBuild(readable)), hash(normalizeAboutBuild(expected)), 'The readable release must match the current source.');
 });
 
 test('self-extracting payload restores the exact readable release bytes', () => {
@@ -39,7 +55,7 @@ test('self-extracting payload restores the exact readable release bytes', () => 
 test('default builds refresh the root download while custom outputs leave it untouched', () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'handy-distribution-'));
   try {
-    for (const file of ['app.config.json', 'dependencies.json', 'dependencies.lock.json', 'build-standalone.ps1', 'src/index.template.html', 'scripts/build-self-extract.ps1', 'scripts/verify-standalone.ps1', 'scripts/verify-self-extract.ps1']) {
+    for (const file of ['LICENSE', 'src/app-info.json', 'scripts/expand-app-info.ps1', 'app.config.json', 'dependencies.json', 'dependencies.lock.json', 'build-standalone.ps1', 'src/index.template.html', 'scripts/build-self-extract.ps1', 'scripts/verify-standalone.ps1', 'scripts/verify-self-extract.ps1']) {
       const destination = path.join(fixture, file);
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.copyFileSync(path.join(root, file), destination);

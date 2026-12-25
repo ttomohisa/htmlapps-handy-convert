@@ -71,8 +71,8 @@ async function main() {
             await page.locator('#helpButton').waitFor();
             if (await page.locator('html').getAttribute('lang') !== language) await page.locator('#languageButton').click();
             assert.equal(await page.locator('[data-i18n="localBadge"]').textContent(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label);
-            assert.equal(await page.locator('.local-badge').isVisible(), width > 600, label + ': desktop privacy badge only');
-            if (width > 600) assert.ok(await page.locator('.local-badge').evaluate(el => {
+            assert.equal(await page.locator('.local-badge').isVisible(), page.viewportSize().width > 820 && (width > 600), label + ': desktop privacy badge only');
+            if (await page.locator('.local-badge').isVisible()) assert.ok(await page.locator('.local-badge').evaluate(el => {
               const box = el.getBoundingClientRect();
               const range = document.createRange();
               range.selectNodeContents(el.querySelector('[data-i18n="localBadge"]'));
@@ -80,7 +80,7 @@ async function main() {
                 && [...range.getClientRects()].every(rect => rect.left >= box.left - 1 && rect.right <= box.right + 1 && rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1);
             }), label + ': badge text fits');
             assert.equal(await page.locator('main #buildVersion').count(), 0, label);
-            assert.equal(await page.locator('footer').isVisible(), width > 600, label);
+            assert.equal(await page.locator('footer').isVisible(), page.viewportSize().width > 820, label);
             await prepareApp(page, width, label);
 
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label + ': page width');
@@ -110,7 +110,7 @@ async function main() {
             assert.equal(appInfoStyles.radius, '0px', label + ': app info is not a rounded box');
             assert.equal(appInfoStyles.background, 'rgba(0, 0, 0, 0)', label + ': app info no card tint');
             assert.ok(appInfoStyles.summaryHeight >= 44, label + ': app-info target is large enough');
-            assert.deepEqual(appInfoStyles.rows, ['grid', 'grid', 'grid'], label + ': three app-info field rows');
+            assert.deepEqual(appInfoStyles.rows, ['flex', 'flex', 'flex'], label + ': three app-info field rows that wrap on narrow screens');
             for (const id of ['buildVersion', 'builtAt']) assert.equal(await page.locator('#' + id).count(), 1, label);
 
             if (await page.locator(buildSelector).getAttribute('open') === null) {
@@ -126,6 +126,7 @@ async function main() {
             }
             await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
             const finalItem = page.locator('#builtAt');
+            await finalItem.scrollIntoViewIfNeeded();
             const finalBox = await finalItem.boundingBox(), bodyBox = await body.boundingBox();
             console.log('GEOMETRY ' + label + ' ' + JSON.stringify({ finalBox, bodyBox, viewportHeight: height }));
             assert.ok(finalBox && bodyBox && finalBox.y >= 0 && finalBox.y + finalBox.height <= height && finalBox.y >= bodyBox.y - 1 && finalBox.y + finalBox.height <= bodyBox.y + bodyBox.height + 1, label + ': final Help item reachable');

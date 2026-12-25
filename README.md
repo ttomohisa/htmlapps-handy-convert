@@ -18,7 +18,7 @@ GitHub Pages delivers the initial HTML. After it loads, date calculations, world
 
 [Business-day calculator on a phone](assets/screenshot-mobile.png)
 
-Choose **Date**, **Time**, or **Text** to start. On a phone the same three categories stay at the bottom. In **Time**, the world clock and time-zone converter sit side by side on wider screens. The **?** button opens Help; its final **App information** section shows the version, actual build time in UTC, and the full MIT License. On desktop the footer also links to the source.
+Choose **Date**, **Time**, or **Text** to start. On a phone the same three categories stay at the bottom. In **Time**, the world clock and time-zone converter sit side by side on wider screens. The **?** button opens Help; its final **About this app** section shows the version, actual build time in UTC, and the full MIT License. On desktop the footer also links to the source.
 
 Use EN / JA in the header to switch languages. Switching languages preserves the date/time and source/destination zones you are working with. The app does not store those inputs. A browser may independently restore form fields on reload or Back.
 
@@ -199,3 +199,7 @@ Bug reports and feature proposals are welcome through GitHub Issues. See [CONTRI
 Copyright © 2026 ttomohisa
 
 Licensed under the [MIT License](LICENSE).
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard.
