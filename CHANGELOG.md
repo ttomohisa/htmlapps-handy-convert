@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-27
+
+- If a change to your world clocks cannot be saved, you can retry with the current list. Entered dates and text for conversion stay out of storage.
+
 ## 1.1.0 - 2026-12-22
 
 - Open directly on the active date, time or text tools; replace the repeated introduction and nested decoration with a compact category strip, distinct inputs and lightly marked results. Keep the app’s four-part icon and desktop local-processing shield.
