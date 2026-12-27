@@ -7,7 +7,7 @@
 - **English subtitle:** Date, time & text utilities
 - **Repository:** `ttomohisa/htmlapps-handy-convert`
 - **Browser Kitty path:** `/tools/handy-convert/`
-- **Current implementation version:** v1.1.1
+- **Current implementation version:** v1.1.2
 - **Release artifacts:** checked-in `handy-convert.html`, generated `dist/index.html`, and `dist/index.self-extract.html`
 
 ## 2. Purpose
@@ -279,3 +279,7 @@ The Text category must preserve characters outside the intended conversion range
 ## v1.1.1 — Interaction requirements
 
 If a change to your world clocks cannot be saved, you can retry with the current list. Entered dates and text for conversion stay out of storage.
+
+## v1.1.2 — Interaction requirements
+
+World clocks keep additions and removals from other tabs. If the combined list exceeds the limit, a warning lets you retry without silently dropping cities.
