@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 - 2026-12-28
+
+- World clocks keep additions and removals from other tabs. If the combined list exceeds the limit, a warning lets you retry without silently dropping cities.
+
 ## 1.1.1 - 2026-12-27
 
 - If a change to your world clocks cannot be saved, you can retry with the current list. Entered dates and text for conversion stay out of storage.
